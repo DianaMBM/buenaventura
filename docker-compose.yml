@@ -1,24 +1,24 @@
 services:
-  db:
-    image: mysql:8.0
-    restart: always
+  bd:
+    image: mysql:8.0 #Descar la ver4siónh MySql 8
+    restart: always # Se reinicia automáticamente si MySql se cae
     environment:
-      MYSQL_ROOT_PASSWORD: root1234
+      MYSQL_ROOT_PASSWORD: proye789 
       MYSQL_DATABASE: buenaventura
     ports:
-      - "3306:3306"
+      - "3307:3306" #Puerto de MySQL
     volumes:
-      - db_data:/var/lib/mysql
+      - bd_datos:/var/lib/mysql 
 
   backend:
-    build: ./backend
+    build: ./backend #Construye Flask desde el Dockerfile
     ports:
       - "5000:5000"
-    env_file: .env
+    env_file: ./backend/.env # Le brinda las variables secretas a Flask
     depends_on:
-      - db
+      - bd # Permite que Flask espere a que MySQL inicie primero
     volumes:
-      - ./backend:/app
+      - ./backend:/app 
 
 volumes:
-  db_data:
+  bd_datos:

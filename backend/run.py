@@ -1,8 +1,8 @@
-from app import create_app
+from app import iniciar_app 
 
-# Crear la aplicación
-app = create_app()
+# Crea la aplicación
+app = iniciar_app()
 
-# Arrancar el servidor
+# Arranca el servidor
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000, debug=True)

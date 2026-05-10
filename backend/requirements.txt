@@ -1,7 +1,10 @@
-Flask==3.0.3
-Flask-SQLAlchemy==3.1.1
-Flask-Migrate==4.0.7
-Flask-JWT-Extended==4.6.0
-PyMySQL==1.1.1
-python-dotenv==1.0.1
-Flask-Cors==4.0.1
+Flask==3.0.3 #Framework principal 
+Flask-SQLAlchemy==3.1.1 #Permite conectar Flask con la base de datos
+Flask-Migrate==4.0.7 # Permite crear y actualizar las tablas en MySQL
+Flask-JWT-Extended==4.6.0 #Controla el login con tokens
+PyMySQL==1.1.1 # Permite la conexión directa con MySQL
+python-dotenv==1.0.1 #Permite leer el archivo .env 
+Flask-Cors==4.0.1 # Permite que React tenga comunicación con Flask
+werkzeug #Permite encriptar las contraseñas
+cryptography==42.0.5
+flasgger==0.9.7.1
