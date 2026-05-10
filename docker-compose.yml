@@ -3,7 +3,7 @@ services:
     image: mysql:8.0 #Descar la ver4siónh MySql 8
     restart: always # Se reinicia automáticamente si MySql se cae
     environment:
-      MYSQL_ROOT_PASSWORD: proye789 
+      MYSQL_ROOT_PASSWORD: bestP123
       MYSQL_DATABASE: buenaventura
     ports:
       - "3307:3306" #Puerto de MySQL

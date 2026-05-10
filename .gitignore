@@ -1,0 +1,6 @@
+.env
+docker-compose.yml
+backend/seed.py
+__pycache__/
+*.pyc
+*.pyo

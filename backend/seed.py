@@ -27,14 +27,14 @@ with app.app_context():
             nombre_usuario = "admin",
             id_rol         = rol_admin.id_rol
         )
-        admin.establecer_password("S3guridad789!")
+        admin.establecer_password("Fell23guest!")
 
         base_datos.session.add(admin)
         base_datos.session.commit()
 
         print("Se ha creado el usuario administrador correctamente.")
         print("Usuario: admin")
-        print("Contraseña: S3guridad789!")
+        print("Contraseña: Fell23guest!")
 
     # Crea usuario gestor si no existe
     if not Usuario.query.filter_by(nombre_usuario="gestor").first():
@@ -44,13 +44,13 @@ with app.app_context():
             nombre_usuario = "gestor",
             id_rol         = rol_gestor.id_rol
         )
-        gestor.establecer_password("Transporte!234")
+        gestor.establecer_password("Festrest!234")
 
         base_datos.session.add(gestor)
         base_datos.session.commit()
 
         print("Se ha creado el usuario gestor correctamente")
         print("Usuario: gestor")
-        print("Contraseña: Transporte!234")
+        print("Contraseña: Festrest!234")
 
     print("Seed completado")
