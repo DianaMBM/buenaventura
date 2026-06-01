@@ -86,4 +86,4 @@ def devolver_libro(id_prestamo):
 
     base_datos.session.commit()
 
-    return jsonify(prestamo.convertir_datos()), 200
+    return jsonify(prestamo.convertir_datos()), 201

@@ -19,7 +19,7 @@ def obtener_cliente(id_cliente):
     cliente = Cliente.query.get(id_cliente)
     if not cliente:
         return jsonify({"error": "Cliente no encontrado"}), 404
-    return jsonify(cliente.convertir_datos()), 200
+    return jsonify(cliente.convertir_datos()), 201
 
 # Crea un cliente nuevo
 @rutas_clientes.route("/", methods=["POST"])

@@ -25,7 +25,7 @@ def iniciar_sesion():
         return jsonify({"error": "Credenciales incorrectas"}), 401
 
     # Crea el token JWT
-    token = create_access_token(identity=usuario.id_usuario)
+    token = create_access_token(identity=str(usuario.id_usuario))
 
     # Envía el token y el rol al frontend
     return jsonify({
