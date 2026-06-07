@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import Layout from "../components/Layout";
 import api from "../services/api";
+import { BookOpen, Users, ClipboardList, ShieldCheck, LayoutDashboard } from "lucide-react";
 
 function Dashboard() {
   const [datos, setDatos] = useState({
@@ -16,13 +17,12 @@ function Dashboard() {
 
   const cargarDatos = async () => {
     try {
-      const [libros, clientes, prestamos, usuarios] =
-        await Promise.all([
-          api.get("/libros/"),
-          api.get("/clientes/"),
-          api.get("/prestamos/"),
-          api.get("/usuarios/"),
-        ]);
+      const [libros, clientes, prestamos, usuarios] = await Promise.all([
+        api.get("/libros/"),
+        api.get("/clientes/"),
+        api.get("/prestamos/"),
+        api.get("/usuarios/"),
+      ]);
 
       setDatos({
         libros: libros.data.length,
@@ -36,69 +36,32 @@ function Dashboard() {
   };
 
   const cards = [
-    {
-      titulo: "Libros",
-      valor: datos.libros,
-      color: "blue",
-      icono: "📚",
-    },
-    {
-      titulo: "Clientes",
-      valor: datos.clientes,
-      color: "green",
-      icono: "👥",
-    },
-    {
-      titulo: "Préstamos",
-      valor: datos.prestamos,
-      color: "orange",
-      icono: "📄",
-    },
-    {
-      titulo: "Usuarios",
-      valor: datos.usuarios,
-      color: "purple",
-      icono: "🔐",
-    },
+    { titulo: "Libros",    valor: datos.libros,    Icono: BookOpen,      color: "#2563eb", bg: "#dbeafe" },
+    { titulo: "Clientes",  valor: datos.clientes,  Icono: Users,         color: "#16a34a", bg: "#dcfce7" },
+    { titulo: "Préstamos", valor: datos.prestamos, Icono: ClipboardList, color: "#ea580c", bg: "#ffedd5" },
+    { titulo: "Usuarios",  valor: datos.usuarios,  Icono: ShieldCheck,   color: "#7c3aed", bg: "#ede9fe" },
   ];
 
   return (
     <Layout>
       <div className="dashboard-container">
-        <h1 className="dashboard-title">📊 Dashboard</h1>
+        <div className="dashboard-header">
+          <LayoutDashboard size={24} color="#2563eb" />
+          <h1 className="dashboard-title">Dashboard</h1>
+        </div>
 
         <div className="dashboard-grid">
-          <div className="stat-card">
-            <div className="stat-icon">📚</div>
-            <div className="stat-info">
-              <h3>Libros</h3>
-              <h2>{datos.libros}</h2>
+          {cards.map(({ titulo, valor, Icono, color, bg }) => (
+            <div className="stat-card" key={titulo}>
+              <div className="stat-icon" style={{ background: bg }}>
+                <Icono size={24} color={color} />
+              </div>
+              <div className="stat-info">
+                <h3>{titulo}</h3>
+                <h2>{valor}</h2>
+              </div>
             </div>
-          </div>
-
-          <div className="stat-card">
-            <div className="stat-icon">👥</div>
-            <div className="stat-info">
-              <h3>Clientes</h3>
-              <h2>{datos.clientes}</h2>
-            </div>
-          </div>
-
-          <div className="stat-card">
-            <div className="stat-icon">📄</div>
-            <div className="stat-info">
-              <h3>Préstamos</h3>
-              <h2>{datos.prestamos}</h2>
-            </div>
-          </div>
-
-          <div className="stat-card">
-            <div className="stat-icon">🔐</div>
-            <div className="stat-info">
-              <h3>Usuarios</h3>
-              <h2>{datos.usuarios}</h2>
-            </div>
-          </div>
+          ))}
         </div>
       </div>
     </Layout>
