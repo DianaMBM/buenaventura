@@ -39,6 +39,16 @@ def crear_prestamo():
     if libro.stock <= 0:
         return jsonify({"error": "No hay ejemplares disponibles de este libro"}), 400
 
+    # Verifica que el libro no fue prestado a otra persona hoy
+    prestamo_hoy = Prestamo.query.filter_by(
+        id_libro       = datos.get("id_libro"),
+        fecha_prestamo = date.today(),
+        estado         = EstadoPrestamo.activo
+    ).first()
+
+    if prestamo_hoy:
+        return jsonify({"error": "Este libro ya fue prestado hoy a otra persona"}), 400
+
     # Verifica que el cliente no tiene un prestamo activo
     prestamo_activo = Prestamo.query.filter_by(
         id_cliente = datos.get("id_cliente"),
