@@ -5,9 +5,17 @@ function Layout({ children }) {
     <div className="layout">
       <Sidebar />
 
-      <div className="main-content">
+      <main className="content">
+        <div className="topbar">
+          <h2>Biblioteca BuenaVentura</h2>
+
+          <div className="user-info">
+            {localStorage.getItem("rol")}
+          </div>
+        </div>
+
         {children}
-      </div>
+      </main>
     </div>
   );
 }
