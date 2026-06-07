@@ -18,11 +18,15 @@ class Prestamo(base_datos.Model):
 
     def convertir_datos(self):
         return {
-            "id_prestamo": self.id_prestamo,
-            "id_cliente":  self.id_cliente,
-            "id_libro": self.id_libro,
-            "fecha_prestamo": str(self.fecha_prestamo),
+            "id_prestamo":               self.id_prestamo,
+            "id_cliente":                self.id_cliente,
+            "nombre_cliente":            f"{self.cliente.nombre} {self.cliente.apellido}" if self.cliente else None,
+            "id_libro":                  self.id_libro,
+            "titulo_libro":              self.libro.titulo if self.libro else None,
+            "autor_libro":               self.libro.autor if self.libro else None,
+            "isbn":                      self.libro.isbn if self.libro else None,
+            "fecha_prestamo":            str(self.fecha_prestamo),
             "fecha_devolucion_esperada": str(self.fecha_devolucion_esperada),
-            "fecha_devolucion_real": str(self.fecha_devolucion_real) if self.fecha_devolucion_real else None,
-            "estado": self.estado.value
+            "fecha_devolucion_real":     str(self.fecha_devolucion_real) if self.fecha_devolucion_real else None,
+            "estado":                    self.estado.value,
         }
