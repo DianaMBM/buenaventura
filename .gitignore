@@ -4,3 +4,9 @@ backend/seed.py
 __pycache__/
 *.pyc
 *.pyo
+node_modules/
+dist/
+.vscode/
+*.log
+venv/
+*.py[cod]
